@@ -24,3 +24,5 @@ target_compile_options(project_coverage INTERFACE
 )
 
 target_link_options(project_coverage INTERFACE --coverage)
+
+target_compile_definitions(project_coverage INTERFACE PC_COVERAGE=1)

@@ -818,4 +818,47 @@
 	#define ATTR_ONLY_MSVC 0
 #endif
 
+#if defined(__linux__)
+	/*! @def ATTR_ONLY_LINUX
+		@brief Indicates whether the target operating system is Linux.
+		@details Expands to `1` when the compiler predefines `__linux__`, and `0` otherwise.
+		Use this macro to conditionally compile Linux-specific functionality such as `prctl` or other Linux-only system calls.
+		@note This describes the target operating system, not the compiler; combine with @ref ATTR_ONLY_GCC or @ref ATTR_ONLY_CLANG when
+	   both matter.
+		@since x.x.x
+		@version x.x.x
+	*/
+	#define ATTR_ONLY_LINUX 1
+#else
+	#define ATTR_ONLY_LINUX 0
+#endif
+
+#if defined(__APPLE__) && defined(__MACH__)
+	/*! @def ATTR_ONLY_MACOS
+		@brief Indicates whether the target operating system is an Apple Darwin-based platform such as macOS.
+		@details Expands to `1` when the compiler predefines both `__APPLE__` and `__MACH__`, and `0` otherwise.
+		Use this macro to conditionally compile macOS-specific functionality.
+		@note These predefined macros are also set for other Darwin targets (iOS, tvOS, watchOS); use `TARGET_OS_OSX` from
+		`<TargetConditionals.h>` when those must be distinguished.
+		@since x.x.x
+		@version x.x.x
+	*/
+	#define ATTR_ONLY_MACOS 1
+#else
+	#define ATTR_ONLY_MACOS 0
+#endif
+
+#if defined(_WIN32)
+	/*! @def ATTR_ONLY_WINDOWS
+		@brief Indicates whether the target operating system is Windows.
+		@details Expands to `1` when the compiler predefines `_WIN32` (set for both 32-bit and 64-bit Windows targets), and `0` otherwise.
+		Use this macro to conditionally compile Windows-specific functionality regardless of compiler (MSVC, clang-cl, or MinGW).
+		@since x.x.x
+		@version x.x.x
+	*/
+	#define ATTR_ONLY_WINDOWS 1
+#else
+	#define ATTR_ONLY_WINDOWS 0
+#endif
+
 #endif

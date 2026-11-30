@@ -21,16 +21,16 @@
 #include "Core/precondition.h"
 #include "Core/typedefs.h"
 
-/*! @namespace PocketCore::Utility Holds any useful functionality that doesn't fit anywhere else
+/*! @namespace Project::Utility Holds any useful functionality that doesn't fit anywhere else
 	@since x.x.x
 	@version x.x.x
 	@author Matthew Moore
 */
-namespace PocketCore::Utility::Random
+namespace Project::Utility::Random
 {
-	using PocketCore::Core::FloatingPoint;
-	using PocketCore::Core::Integral;
-	using PocketCore::Core::ul;
+	using Project::Core::FloatingPoint;
+	using Project::Core::Integral;
+	using Project::Core::ul;
 
 	/*! @class Random random.h "Utility/random.h"
 		@brief Class for creating a random number generator
@@ -113,7 +113,7 @@ namespace PocketCore::Utility::Random
 				@author Matthew Moore
 			*/
 			template <typename Func, typename DesiredValue>
-				requires PocketCore::Core::InvocableNoArgs<Func> && std::same_as<std::invoke_result_t<Func>, DesiredValue>
+				requires Project::Core::InvocableNoArgs<Func> && std::same_as<std::invoke_result_t<Func>, DesiredValue>
 			ATTR_NODISCARD static ul findSeed(Func &&func, const DesiredValue &result) noexcept
 			{
 				Func &&forwardedFunc{std::forward<Func>(func)};
@@ -155,6 +155,6 @@ namespace PocketCore::Utility::Random
 
 			static inline std::mt19937 mTwister{generate()}; /*!< The global random number generator */
 	};
-} // namespace PocketCore::Utility::Random
+} // namespace Project::Utility::Random
 
 #endif
