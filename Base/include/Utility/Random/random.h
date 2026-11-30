@@ -10,22 +10,27 @@
 #define INCLUDE_UTILITY_RANDOM_RANDOM_H
 
 #include <chrono>
+#include <cmath>
 #include <concepts>
+#include <limits>
 #include <random>
 #include <utility>
 
 #include "Core/attributeMacros.h"
 #include "Core/concepts.h" // for Integral
+#include "Core/precondition.h"
 #include "Core/typedefs.h"
 
-/*! @namespace Project::Utility Holds any useful functionality that doesn't fit anywhere else
+/*! @namespace PocketCore::Utility Holds any useful functionality that doesn't fit anywhere else
 	@since x.x.x
 	@version x.x.x
 	@author Matthew Moore
 */
-namespace Project::Utility::Random
+namespace PocketCore::Utility::Random
 {
-	using Project::Core::ul;
+	using PocketCore::Core::FloatingPoint;
+	using PocketCore::Core::Integral;
+	using PocketCore::Core::ul;
 
 	/*! @class Random random.h "Utility/random.h"
 		@brief Class for creating a random number generator
@@ -46,9 +51,11 @@ namespace Project::Utility::Random
 				@version x.x.x
 				@author Matthew Moore
 			*/
-			template <Project::Core::Integral T>
+			template <Integral T>
 			ATTR_NODISCARD static T get(const T min, const T max) noexcept
 			{
+				PROJECT_PRECONDITION(min <= max);
+
 				return std::uniform_int_distribution<T>{min, max}(mTwister);
 			}
 
@@ -62,9 +69,14 @@ namespace Project::Utility::Random
 				@version x.x.x
 				@author Matthew Moore
 			*/
-			template <Project::Core::FloatingPoint T>
+			template <FloatingPoint T>
 			ATTR_NODISCARD static T get(const T min, const T max) noexcept
 			{
+				PROJECT_PRECONDITION(std::isfinite(min));
+				PROJECT_PRECONDITION(std::isfinite(max));
+				PROJECT_PRECONDITION(min <= max);
+				PROJECT_PRECONDITION(max - min <= std::numeric_limits<T>::max());
+
 				return std::uniform_real_distribution<T>{min, max}(mTwister);
 			}
 
@@ -101,7 +113,7 @@ namespace Project::Utility::Random
 				@author Matthew Moore
 			*/
 			template <typename Func, typename DesiredValue>
-				requires Project::Core::InvocableNoArgs<Func> && std::same_as<std::invoke_result_t<Func>, DesiredValue>
+				requires PocketCore::Core::InvocableNoArgs<Func> && std::same_as<std::invoke_result_t<Func>, DesiredValue>
 			ATTR_NODISCARD static ul findSeed(Func &&func, const DesiredValue &result) noexcept
 			{
 				Func &&forwardedFunc{std::forward<Func>(func)};
@@ -128,7 +140,7 @@ namespace Project::Utility::Random
 
 				// Create seed_seq with high-res clock and 7 random numbers from std::random_device
 				std::seed_seq seedSequence{
-					static_cast<std::seed_seq::result_type>(std::chrono::steady_clock::now().time_since_epoch().count()),
+					static_cast<std::seed_seq::result_type>(std::chrono::steady_clock::now().time_since x.x.x
 					randomDevice(),
 					randomDevice(),
 					randomDevice(),
@@ -143,6 +155,6 @@ namespace Project::Utility::Random
 
 			static inline std::mt19937 mTwister{generate()}; /*!< The global random number generator */
 	};
-} // namespace Project::Utility::Random
+} // namespace PocketCore::Utility::Random
 
 #endif
