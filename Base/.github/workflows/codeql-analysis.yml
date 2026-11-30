@@ -149,13 +149,13 @@ jobs:
       - name: Run GCC Release
         run: |
             cmake --preset gcc-release
-            cmake --build --preset gcc-release
+            cmake --build --preset gcc-release --parallel 2
             ./build/gcc-release/main
 
       - name: Run Clang release
         run: |
             cmake --preset clang-release
-            cmake --build --preset clang-release
+            cmake --build --preset clang-release --parallel 2
             ./build/clang-release/main
 
       - name: Ensure CodeQL TRAP directory exists

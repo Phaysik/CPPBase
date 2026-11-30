@@ -77,7 +77,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
-            fetch-depth: 0
+          fetch-depth: 0
 
       - name: Mark workspace as safe for git
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
@@ -92,8 +92,8 @@ jobs:
 
       - name: Build & run coverage
         run: |
-            cmake --preset coverage
-            cmake --build --preset coverage
+          cmake --preset coverage
+          cmake --build --preset coverage --parallel 2
 
       # Optional HMTL report for humans (won't fail the job)
       - name: Generate HTML report
@@ -122,9 +122,9 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-            name: coverage-report
-            path: |
-                build/coverage/coverage.info
-                build/coverage/coverage.codecov.info
-                build/coverage/coverage/
-            if-no-files-found: warn
+          name: coverage-report
+          path: |
+            build/coverage/coverage.info
+            build/coverage/coverage.codecov.info
+            build/coverage/coverage/
+          if-no-files-found: warn

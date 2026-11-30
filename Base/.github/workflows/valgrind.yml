@@ -88,5 +88,5 @@ jobs:
 
       - name: Run Valgrind
         run: |
-            cmake --preset gcc-valgrind
-            cmake --build --preset valgrind
+          cmake --preset gcc-valgrind
+          cmake --build --preset valgrind --parallel 2
