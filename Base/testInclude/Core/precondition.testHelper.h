@@ -12,18 +12,22 @@
 #include <array>
 #include <csignal>
 #include <cstdio>
-#include <fcntl.h>
 #include <functional>
 #include <string>
-#include <unistd.h>
 #include <utility>
 
 #include "Core/attributeMacros.h"
 
+#if ATTR_ONLY_LINUX || ATTR_ONLY_MACOS
+	#include <fcntl.h>
+	#include <unistd.h>
+
+	#include <sys/wait.h>
+#endif
+
 #if ATTR_ONLY_LINUX
 	#include <sys/prctl.h>
 #endif
-#include <sys/wait.h>
 
 #ifdef PC_COVERAGE
 // Weak refs would not pull these from the static libgcov archive, so declare them strongly.
