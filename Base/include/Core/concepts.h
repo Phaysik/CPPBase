@@ -6,8 +6,8 @@
 	@author Matthew Moore
 */
 
-#ifndef BASE_INCLUDE_CCONCEPTS_H
-#define BASE_INCLUDE_CCONCEPTS_H
+#ifndef INCLUDE_CORE_CCONCEPTS_H
+#define INCLUDE_CORE_CCONCEPTS_H
 
 #include <ratio>
 #include <string>

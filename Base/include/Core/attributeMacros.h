@@ -6,8 +6,8 @@
 	@author Matthew Moore
 */
 
-#ifndef INCLUDE_ATTRIBUTEMACROS_H
-#define INCLUDE_ATTRIBUTEMACROS_H
+#ifndef INCLUDE_CORE_ATTRIBUTEMACROS_H
+#define INCLUDE_CORE_ATTRIBUTEMACROS_H
 
 #ifdef __GNUC__
 	/*! @def ATTR_GCC

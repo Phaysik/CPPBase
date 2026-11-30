@@ -6,8 +6,8 @@
 	@author Matthew Moore
 */
 
-#ifndef INCLUDE_TYPEDEFS_H
-#define INCLUDE_TYPEDEFS_H
+#ifndef INCLUDE_CORE_TYPEDEFS_H
+#define INCLUDE_CORE_TYPEDEFS_H
 
 // WHEN clang supports reflection then we can uncomment this. It will compile will g++, but since clangd is the linter, it will error on
 // everything due to the flag `-freflection`
