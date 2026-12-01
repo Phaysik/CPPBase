@@ -45,7 +45,6 @@ set(_sanitizers
     -fsanitize=return
     -fsanitize=signed-integer-overflow
     -fsanitize=bounds
-    -fsanitize=bounds-strict
     -fsanitize=alignment
     -fsanitize=float-divide-by-zero
     -fsanitize=float-cast-overflow
@@ -60,7 +59,7 @@ set(_sanitizers
     -fno-omit-frame-pointer)
 
 if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-    list(APPEND _sanitizers -fsanitize=object-size)
+    list(APPEND _sanitizers -fsanitize=object-size -fsanitize=bounds-strict)
 endif()
 
 foreach(_s IN LISTS _sanitizers)

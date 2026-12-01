@@ -1,3 +1,4 @@
 CompileFlags:
     CompilationDatabase: ../build/gcc-tests/
     Add: ["-ItestInclude"]
+    Remove: ["-fsanitize*"]

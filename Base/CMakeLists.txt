@@ -317,6 +317,10 @@ if(BUILD_TESTS)
         target_compile_options(test_app PRIVATE -O0 -g)
     endif()
 
+    if(ENABLE_SANITIZERS AND NOT ENABLE_COVERAGE)
+        target_link_libraries(test_app PRIVATE Project::Sanitizers)
+    endif()
+
     copy_resources(test_app)
 
     enable_testing()
