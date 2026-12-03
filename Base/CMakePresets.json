@@ -16,7 +16,8 @@
 				"CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
 			},
 			"environment": {
-				"VCPKG_ROOT": "$env{HOME}/vcpkg"
+				"VCPKG_ROOT": "$env{HOME}/vcpkg",
+				"CMAKE_BUILD_PARALLEL_LEVEL": "4"
 			}
 		},
 		{
@@ -197,121 +198,121 @@
 			"name": "gcc-release",
 			"configurePreset": "gcc-release",
 			"targets": ["main_app"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "gcc-debug",
 			"configurePreset": "gcc-debug",
 			"targets": ["dev_app"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "clang-release",
 			"configurePreset": "clang-release",
 			"targets": ["main_app"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "clang-debug",
 			"configurePreset": "clang-debug",
 			"targets": ["dev_app"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "msvc-release",
 			"configurePreset": "msvc-release",
 			"targets": ["main_app"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "msvc-debug",
 			"configurePreset": "msvc-debug",
 			"targets": ["dev_app"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "benchmarks",
 			"configurePreset": "benchmarks",
 			"targets": ["benchmark_app"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "tracy",
 			"configurePreset": "tracy",
 			"targets": ["tracy_app"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "coverage",
 			"configurePreset": "coverage",
 			"targets": ["coverage"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "genhtml",
 			"configurePreset": "coverage",
 			"targets": ["genhtml"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "valgrind",
 			"configurePreset": "gcc-valgrind",
 			"targets": ["run_valgrind"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "tidy",
 			"configurePreset": "analysis-clang",
 			"targets": ["tidy"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "run_tidy",
 			"configurePreset": "analysis-clang",
 			"targets": ["run_tidy"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "check",
 			"configurePreset": "analysis-clang",
 			"targets": ["check"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "flawfinder",
 			"configurePreset": "analysis-clang",
 			"targets": ["flawfinder"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "format",
 			"configurePreset": "analysis-clang",
 			"targets": ["format"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "format_check",
 			"configurePreset": "analysis-clang",
 			"targets": ["format_check"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "analysis",
 			"configurePreset": "analysis-clang",
 			"targets": ["analysis"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "gcc-tests",
 			"configurePreset": "gcc-tests",
 			"targets": ["test_app"],
-			"jobs": 8
+			"jobs": 4
 		},
 		{
 			"name": "clang-tests",
 			"configurePreset": "clang-tests",
 			"targets": ["test_app"],
-			"jobs": 8
+			"jobs": 4
 		}
 	],
 	"testPresets": [
