@@ -307,6 +307,7 @@ if(BUILD_TESTS)
         find_package(Catch2 CONFIG REQUIRED)
         target_link_libraries(test_app PRIVATE Catch2::Catch2)
         target_compile_definitions(test_app PRIVATE catch2)
+        target_precompile_headers(test_app PRIVATE <catch2/catch_test_macros.hpp>)
     elseif(TEST_STANDARD STREQUAL "googletest")
         find_package(GTest REQUIRED)
         target_link_libraries(test_app PRIVATE GTest::gtest)
@@ -342,6 +343,15 @@ if(BUILD_TESTS)
         catch_discover_tests(test_app)
     endif()
 endif()
+
+# ----------------------------------------------------------------------------
+#  Precompiled standard headers for release, dev, valgrind, and test builds
+# ----------------------------------------------------------------------------
+foreach(_target IN ITEMS main_app dev_app valgrind_app test_app)
+    if(TARGET ${_target})
+        target_precompile_headers(${_target} PRIVATE <algorithm> <array> <memory> <optional> <ranges> <span> <string> <string_view> <vector>)
+    endif()
+endforeach()
 
 # ----------------------------------------------------------------------------
 #  Tracy profiling target
