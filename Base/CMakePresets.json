@@ -137,6 +137,42 @@
 			}
 		},
 		{
+			"name": "unity-four",
+			"hidden": true,
+			"cacheVariables": {
+				"CMAKE_UNITY_BUILD": "ON",
+				"CMAKE_UNITY_BUILD_BATCH_SIZE": "4"
+			}
+		},
+		{
+			"name": "unity-eight",
+			"hidden": true,
+			"inherits": "unity-four",
+			"cacheVariables": {
+				"CMAKE_UNITY_BUILD_BATCH_SIZE": "8"
+			}
+		},
+		{
+			"name": "gcc-release-unity",
+			"inherits": ["gcc-release", "unity-eight"],
+			"displayName": "GCC / Release (Unity)"
+		},
+		{
+			"name": "clang-release-unity",
+			"inherits": ["clang-release", "unity-eight"],
+			"displayName": "Clang / Release (Unity)"
+		},
+		{
+			"name": "gcc-tests-unity",
+			"inherits": ["gcc-tests", "unity-eight"],
+			"displayName": "GCC / Tests (Unity, Catch2)"
+		},
+		{
+			"name": "clang-tests-unity",
+			"inherits": ["clang-tests", "unity-eight"],
+			"displayName": "Clang / Tests (Unity, Catch2)"
+		},
+		{
 			"name": "coverage",
 			"inherits": "gcc-tests",
 			"displayName": "Coverage (Ninja, GCC/Clang only)",
@@ -313,6 +349,26 @@
 			"configurePreset": "clang-tests",
 			"targets": ["test_app"],
 			"jobs": 8
+		},
+		{
+			"name": "gcc-release-unity",
+			"inherits": "gcc-release",
+			"configurePreset": "gcc-release-unity"
+		},
+		{
+			"name": "clang-release-unity",
+			"inherits": "clang-release",
+			"configurePreset": "clang-release-unity"
+		},
+		{
+			"name": "gcc-tests-unity",
+			"inherits": "gcc-tests",
+			"configurePreset": "gcc-tests-unity"
+		},
+		{
+			"name": "clang-tests-unity",
+			"inherits": "clang-tests",
+			"configurePreset": "clang-tests-unity"
 		}
 	],
 	"testPresets": [
@@ -329,6 +385,16 @@
 			"output": {
 				"outputOnFailure": true
 			}
+		},
+		{
+			"name": "gcc-tests-unity",
+			"inherits": "gcc-tests",
+			"configurePreset": "gcc-tests-unity"
+		},
+		{
+			"name": "clang-tests-unity",
+			"inherits": "clang-tests",
+			"configurePreset": "clang-tests-unity"
 		}
 	]
 }
