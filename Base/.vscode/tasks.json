@@ -1,42 +1,52 @@
 {
-    "options": {
-        "cwd": "${workspaceFolder}"
-    },
-    "tasks": [
-        {
-            "type": "shell",
-            "label": "Release build",
-            "command": "export PATH=\"$HOME/.local/bin:$PATH\" && cmake --preset gcc-release && cmake --build --preset gcc-release",
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            },
-            "problemMatcher": [
-                "$gcc"
-            ]
-        },
-        {
-            "type": "shell",
-            "label": "Debug build",
-            "command": "export PATH=\"$HOME/.local/bin:$PATH\" && cmake --preset gcc-debug && cmake --build --preset gcc-debug",
-            "group": {
-                "kind": "build"
-            },
-            "problemMatcher": [
-                "$gcc"
-            ]
-        },
-        {
-            "type": "shell",
-            "label": "Debug tests",
-            "command": "export PATH=\"$HOME/.local/bin:$PATH\" && cmake --preset gcc-tests && cmake --build --preset gcc-tests",
-            "group": {
-                "kind": "build"
-            },
-            "problemMatcher": [
-                "$gcc"
-            ]
-        }
-    ],
-    "version": "2.0.0"
+	"options": {
+		"cwd": "${workspaceFolder}"
+	},
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "Release build (unity)",
+			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && { if [[ ! -f build/gcc-release-unity/build.ninja || CMakePresets.json -nt build/gcc-release-unity/build.ninja || CMakeUserPresets.json -nt build/gcc-release-unity/build.ninja ]]; then cmake --preset gcc-release-unity; fi; } && cmake --build --preset gcc-release-unity",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": ["$gcc"]
+		},
+		{
+			"type": "shell",
+			"label": "Build tests (unity)",
+			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && { if [[ ! -f build/gcc-tests-unity/build.ninja || CMakePresets.json -nt build/gcc-tests-unity/build.ninja || CMakeUserPresets.json -nt build/gcc-tests-unity/build.ninja ]]; then cmake --preset gcc-tests-unity; fi; } && cmake --build --preset gcc-tests-unity",
+			"group": "build",
+			"problemMatcher": ["$gcc"]
+		},
+		{
+			"type": "shell",
+			"label": "Release build",
+			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && cmake --preset gcc-release && cmake --build --preset gcc-release",
+			"group": {
+				"kind": "build"
+			},
+			"problemMatcher": ["$gcc"]
+		},
+		{
+			"type": "shell",
+			"label": "Debug build",
+			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && cmake --preset gcc-debug && cmake --build --preset gcc-debug",
+			"group": {
+				"kind": "build"
+			},
+			"problemMatcher": ["$gcc"]
+		},
+		{
+			"type": "shell",
+			"label": "Debug tests",
+			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && cmake --preset gcc-tests && cmake --build --preset gcc-tests",
+			"group": {
+				"kind": "build"
+			},
+			"problemMatcher": ["$gcc"]
+		}
+	],
+	"version": "2.0.0"
 }
