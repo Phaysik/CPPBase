@@ -24,6 +24,15 @@ else()
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
 endif()
 
+find_program(MOLD_LINKER mold)
+find_program(LLD_LINKER ld.lld)
+
+if(MOLD_LINKER)
+    set(CMAKE_LINKER_TYPE MOLD)
+elseif(LLD_LINKER)
+    set(CMAKE_LINKER_TYPE LLD)
+endif()
+
 # CMake 4.4 auto-enables C++20 module scanning when CMAKE_CXX_STANDARD >= 20.
 # That injects -fmodules-ts / -fmodule-mapper= / -x c++ into every compile,
 # which triggers ICEs on GCC 16.1.  The project does not use modules.
