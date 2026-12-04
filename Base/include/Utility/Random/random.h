@@ -9,7 +9,6 @@
 #ifndef INCLUDE_UTILITY_RANDOM_RANDOM_H
 #define INCLUDE_UTILITY_RANDOM_RANDOM_H
 
-#include <chrono>
 #include <cmath>
 #include <concepts>
 #include <limits>
@@ -134,24 +133,7 @@ namespace Project::Utility::Random
 				@version x.x.x
 				@author Matthew Moore
 			*/
-			ATTR_NODISCARD static std::mt19937 generate() noexcept
-			{
-				std::random_device randomDevice{};
-
-				// Create seed_seq with high-res clock and 7 random numbers from std::random_device
-				std::seed_seq seedSequence{
-					static_cast<std::seed_seq::result_type>(std::chrono::steady_clock::now().time_since x.x.x
-					randomDevice(),
-					randomDevice(),
-					randomDevice(),
-					randomDevice(),
-					randomDevice(),
-					randomDevice(),
-					randomDevice(),
-				};
-
-				return std::mt19937{seedSequence};
-			}
+			ATTR_NODISCARD static std::mt19937 generate() noexcept;
 
 			static inline std::mt19937 mTwister{generate()}; /*!< The global random number generator */
 	};
