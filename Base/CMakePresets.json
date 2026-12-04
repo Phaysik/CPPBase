@@ -7,8 +7,25 @@
 	},
 	"configurePresets": [
 		{
+			"name": "unity-four",
+			"hidden": true,
+			"cacheVariables": {
+				"CMAKE_UNITY_BUILD": "ON",
+				"CMAKE_UNITY_BUILD_BATCH_SIZE": "4"
+			}
+		},
+		{
+			"name": "unity-eight",
+			"hidden": true,
+			"inherits": "unity-four",
+			"cacheVariables": {
+				"CMAKE_UNITY_BUILD_BATCH_SIZE": "8"
+			}
+		},
+		{
 			"name": "base",
 			"hidden": true,
+			"inherits": "unity-eight",
 			"generator": "Ninja",
 			"binaryDir": "${sourceDir}/build/${presetName}",
 			"toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
@@ -137,54 +154,8 @@
 			}
 		},
 		{
-			"name": "unity-four",
-			"hidden": true,
-			"cacheVariables": {
-				"CMAKE_UNITY_BUILD": "ON",
-				"CMAKE_UNITY_BUILD_BATCH_SIZE": "4"
-			}
-		},
-		{
-			"name": "unity-eight",
-			"hidden": true,
-			"inherits": "unity-four",
-			"cacheVariables": {
-				"CMAKE_UNITY_BUILD_BATCH_SIZE": "8"
-			}
-		},
-		{
-			"name": "gcc-release-unity",
-			"inherits": ["gcc-release", "unity-eight"],
-			"displayName": "GCC / Release (Unity)"
-		},
-		{
-			"name": "gcc-debug-unity",
-			"inherits": ["gcc-debug", "unity-eight"],
-			"displayName": "GCC / Debug (Unity)"
-		},
-		{
-			"name": "clang-release-unity",
-			"inherits": ["clang-release", "unity-eight"],
-			"displayName": "Clang / Release (Unity)"
-		},
-		{
-			"name": "clang-debug-unity",
-			"inherits": ["clang-debug", "unity-eight"],
-			"displayName": "Clang / Debug (Unity)"
-		},
-		{
-			"name": "gcc-tests-unity",
-			"inherits": ["gcc-tests", "unity-eight"],
-			"displayName": "GCC / Tests (Unity, Catch2)"
-		},
-		{
-			"name": "clang-tests-unity",
-			"inherits": ["clang-tests", "unity-eight"],
-			"displayName": "Clang / Tests (Unity, Catch2)"
-		},
-		{
 			"name": "coverage",
-			"inherits": ["gcc-tests", "unity-eight"],
+			"inherits": "gcc-tests",
 			"displayName": "Coverage (Ninja, GCC/Clang only)",
 			"cacheVariables": {
 				"CMAKE_BUILD_TYPE": "Debug",
@@ -194,7 +165,7 @@
 		},
 		{
 			"name": "benchmarks",
-			"inherits": ["base", "unity-eight"],
+			"inherits": "base",
 			"displayName": "Benchmarks (Ninja, Release)",
 			"cacheVariables": {
 				"BUILD_TESTS": "OFF",
@@ -205,7 +176,7 @@
 		},
 		{
 			"name": "tracy",
-			"inherits": ["base", "unity-eight"],
+			"inherits": "base",
 			"displayName": "Tracy (Ninja, Release)",
 			"cacheVariables": {
 				"BUILD_TESTS": "OFF",
@@ -216,7 +187,7 @@
 		},
 		{
 			"name": "analysis-clang",
-			"inherits": ["base", "unity-eight"],
+			"inherits": "base",
 			"displayName": "Static analysis (Ninja + Clang)",
 			"cacheVariables": {
 				"CMAKE_BUILD_TYPE": "Debug",
@@ -231,7 +202,7 @@
 		},
 		{
 			"name": "gcc-valgrind",
-			"inherits": ["gcc-debug", "unity-eight"],
+			"inherits": "gcc-debug",
 			"displayName": "GCC / Valgrind (Ninja, tests off)",
 			"cacheVariables": {
 				"BUILD_TESTS": "OFF",
@@ -359,36 +330,6 @@
 			"configurePreset": "clang-tests",
 			"targets": ["test_app"],
 			"jobs": 8
-		},
-		{
-			"name": "gcc-release-unity",
-			"inherits": "gcc-release",
-			"configurePreset": "gcc-release-unity"
-		},
-		{
-			"name": "gcc-debug-unity",
-			"inherits": "gcc-debug",
-			"configurePreset": "gcc-debug-unity"
-		},
-		{
-			"name": "clang-release-unity",
-			"inherits": "clang-release",
-			"configurePreset": "clang-release-unity"
-		},
-		{
-			"name": "clang-debug-unity",
-			"inherits": "clang-debug",
-			"configurePreset": "clang-debug-unity"
-		},
-		{
-			"name": "gcc-tests-unity",
-			"inherits": "gcc-tests",
-			"configurePreset": "gcc-tests-unity"
-		},
-		{
-			"name": "clang-tests-unity",
-			"inherits": "clang-tests",
-			"configurePreset": "clang-tests-unity"
 		}
 	],
 	"testPresets": [
@@ -402,22 +343,6 @@
 		{
 			"name": "clang-tests",
 			"configurePreset": "clang-tests",
-			"output": {
-				"outputOnFailure": true
-			}
-		},
-		{
-			"name": "gcc-tests-unity",
-			"inherits": "gcc-tests",
-			"configurePreset": "gcc-tests-unity",
-			"output": {
-				"outputOnFailure": true
-			}
-		},
-		{
-			"name": "clang-tests-unity",
-			"inherits": "clang-tests",
-			"configurePreset": "clang-tests-unity",
 			"output": {
 				"outputOnFailure": true
 			}

@@ -6,7 +6,7 @@
 		{
 			"type": "shell",
 			"label": "Release build (unity)",
-			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && { if [[ ! -f build/gcc-release-unity/build.ninja || CMakePresets.json -nt build/gcc-release-unity/build.ninja || CMakeUserPresets.json -nt build/gcc-release-unity/build.ninja ]]; then cmake --preset gcc-release-unity; fi; } && cmake --build --preset gcc-release-unity",
+			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && { if [[ ! -f build/gcc-release/build.ninja || CMakePresets.json -nt build/gcc-release/build.ninja || CMakeUserPresets.json -nt build/gcc-release/build.ninja ]]; then cmake --preset gcc-release; fi; } && cmake --build --preset gcc-release",
 			"group": {
 				"kind": "build",
 				"isDefault": true
@@ -16,7 +16,7 @@
 		{
 			"type": "shell",
 			"label": "Build tests (unity)",
-			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && { if [[ ! -f build/gcc-tests-unity/build.ninja || CMakePresets.json -nt build/gcc-tests-unity/build.ninja || CMakeUserPresets.json -nt build/gcc-tests-unity/build.ninja ]]; then cmake --preset gcc-tests-unity; fi; } && cmake --build --preset gcc-tests-unity",
+			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && { if [[ ! -f build/gcc-tests/build.ninja || CMakePresets.json -nt build/gcc-tests/build.ninja || CMakeUserPresets.json -nt build/gcc-tests/build.ninja ]]; then cmake --preset gcc-tests; fi; } && cmake --build --preset gcc-tests",
 			"group": "build",
 			"problemMatcher": ["$gcc"]
 		},
@@ -32,7 +32,7 @@
 		{
 			"type": "shell",
 			"label": "Debug build (unity)",
-			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && { if [[ ! -f build/gcc-debug-unity/build.ninja || CMakePresets.json -nt build/gcc-debug-unity/build.ninja || CMakeUserPresets.json -nt build/gcc-debug-unity/build.ninja ]]; then cmake --preset gcc-debug-unity; fi; } && cmake --build --preset gcc-debug-unity",
+			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && { if [[ ! -f build/gcc-debug/build.ninja || CMakePresets.json -nt build/gcc-debug/build.ninja || CMakeUserPresets.json -nt build/gcc-debug/build.ninja ]]; then cmake --preset gcc-debug; fi; } && cmake --build --preset gcc-debug",
 			"group": {
 				"kind": "build"
 			},
