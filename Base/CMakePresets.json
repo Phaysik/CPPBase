@@ -23,9 +23,17 @@
 			}
 		},
 		{
-			"name": "base",
+			"name": "unity-twelve",
 			"hidden": true,
 			"inherits": "unity-eight",
+			"cacheVariables": {
+				"CMAKE_UNITY_BUILD_BATCH_SIZE": "12"
+			}
+		},
+		{
+			"name": "base",
+			"hidden": true,
+			"inherits": "unity-twelve",
 			"generator": "Ninja",
 			"binaryDir": "${sourceDir}/build/${presetName}",
 			"toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
