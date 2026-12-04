@@ -9,8 +9,6 @@
 #ifndef INCLUDE_CORE_PRECONDITION_H
 #define INCLUDE_CORE_PRECONDITION_H
 
-#include <cstdlib>
-#include <print>
 #include <source_location>
 
 #include "Core/attributeMacros.h"
@@ -24,17 +22,7 @@ namespace Project::Core
 		@since x.x.x
 		@version x.x.x
 	*/
-	ATTR_NORETURN ATTR_COLD ATTR_NOINLINE inline void preconditionFailure(const char *const expression,
-																		  const std::source_location location) noexcept
-	{
-		std::println(stderr,
-					 "Precondition failed: {}\n"
-					 "  Function: {}\n"
-					 "  File: {}\n"
-					 "  Line: {}",
-					 expression, location.function_name(), location.file_name(), location.line());
-		std::abort();
-	}
+	ATTR_NORETURN ATTR_COLD ATTR_NOINLINE void preconditionFailure(const char *expression, std::source_location location) noexcept;
 
 	/*! @brief Enforces a precondition, terminating the program if the condition is not satisfied
 		@param[in] condition The condition that must be satisfied
