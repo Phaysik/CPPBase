@@ -31,6 +31,15 @@
 		},
 		{
 			"type": "shell",
+			"label": "Debug build (unity)",
+			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && { if [[ ! -f build/gcc-debug-unity/build.ninja || CMakePresets.json -nt build/gcc-debug-unity/build.ninja || CMakeUserPresets.json -nt build/gcc-debug-unity/build.ninja ]]; then cmake --preset gcc-debug-unity; fi; } && cmake --build --preset gcc-debug-unity",
+			"group": {
+				"kind": "build"
+			},
+			"problemMatcher": ["$gcc"]
+		},
+		{
+			"type": "shell",
 			"label": "Debug build",
 			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && cmake --preset gcc-debug && cmake --build --preset gcc-debug",
 			"group": {

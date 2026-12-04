@@ -158,9 +158,19 @@
 			"displayName": "GCC / Release (Unity)"
 		},
 		{
+			"name": "gcc-debug-unity",
+			"inherits": ["gcc-debug", "unity-eight"],
+			"displayName": "GCC / Debug (Unity)"
+		},
+		{
 			"name": "clang-release-unity",
 			"inherits": ["clang-release", "unity-eight"],
 			"displayName": "Clang / Release (Unity)"
+		},
+		{
+			"name": "clang-debug-unity",
+			"inherits": ["clang-debug", "unity-eight"],
+			"displayName": "Clang / Debug (Unity)"
 		},
 		{
 			"name": "gcc-tests-unity",
@@ -174,7 +184,7 @@
 		},
 		{
 			"name": "coverage",
-			"inherits": "gcc-tests",
+			"inherits": ["gcc-tests", "unity-eight"],
 			"displayName": "Coverage (Ninja, GCC/Clang only)",
 			"cacheVariables": {
 				"CMAKE_BUILD_TYPE": "Debug",
@@ -184,7 +194,7 @@
 		},
 		{
 			"name": "benchmarks",
-			"inherits": "base",
+			"inherits": ["base", "unity-eight"],
 			"displayName": "Benchmarks (Ninja, Release)",
 			"cacheVariables": {
 				"BUILD_TESTS": "OFF",
@@ -195,7 +205,7 @@
 		},
 		{
 			"name": "tracy",
-			"inherits": "base",
+			"inherits": ["base", "unity-eight"],
 			"displayName": "Tracy (Ninja, Release)",
 			"cacheVariables": {
 				"BUILD_TESTS": "OFF",
@@ -206,7 +216,7 @@
 		},
 		{
 			"name": "analysis-clang",
-			"inherits": "base",
+			"inherits": ["base", "unity-eight"],
 			"displayName": "Static analysis (Ninja + Clang)",
 			"cacheVariables": {
 				"CMAKE_BUILD_TYPE": "Debug",
@@ -221,7 +231,7 @@
 		},
 		{
 			"name": "gcc-valgrind",
-			"inherits": "gcc-debug",
+			"inherits": ["gcc-debug", "unity-eight"],
 			"displayName": "GCC / Valgrind (Ninja, tests off)",
 			"cacheVariables": {
 				"BUILD_TESTS": "OFF",
@@ -356,9 +366,19 @@
 			"configurePreset": "gcc-release-unity"
 		},
 		{
+			"name": "gcc-debug-unity",
+			"inherits": "gcc-debug",
+			"configurePreset": "gcc-debug-unity"
+		},
+		{
 			"name": "clang-release-unity",
 			"inherits": "clang-release",
 			"configurePreset": "clang-release-unity"
+		},
+		{
+			"name": "clang-debug-unity",
+			"inherits": "clang-debug",
+			"configurePreset": "clang-debug-unity"
 		},
 		{
 			"name": "gcc-tests-unity",
@@ -389,12 +409,18 @@
 		{
 			"name": "gcc-tests-unity",
 			"inherits": "gcc-tests",
-			"configurePreset": "gcc-tests-unity"
+			"configurePreset": "gcc-tests-unity",
+			"output": {
+				"outputOnFailure": true
+			}
 		},
 		{
 			"name": "clang-tests-unity",
 			"inherits": "clang-tests",
-			"configurePreset": "clang-tests-unity"
+			"configurePreset": "clang-tests-unity",
+			"output": {
+				"outputOnFailure": true
+			}
 		}
 	]
 }
