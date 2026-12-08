@@ -1,6 +1,7 @@
 CompileFlags:
     CompilationDatabase: ./build/gcc-release/
     Add: ["-ferror-limit=0", "-Iinclude"]
+    Remove: ["-fsanitize*"]
 
 Diagnostics:
     ClangTidy:
